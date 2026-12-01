@@ -11,5 +11,5 @@ function love.update(dt)
 end
 
 function love.draw()
-    love.graphics.rectangle("fill", )
+    love.graphics.rectangle("fill", bird.x, bird.y, 20, 20)
 end
