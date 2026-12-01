@@ -8,11 +8,13 @@ function love.load()
     bird.size = bird.width + bird.height
     bird.x = win_width/2 - bird.size
     bird.y = win_height/2 - bird.size
-
+    fallspeed = 0
     
 end
 
 function love.update(dt)
+    fallspeed = fallspeed + 300 * dt
+    bird.y = bird.y + fallspeed * dt
 end
 
 function love.draw()
