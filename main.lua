@@ -11,6 +11,9 @@ function love.load()
     
     fallspeed = 0
 
+    pipe = {}
+    pipe.width = 200
+    pipe.height = 500
     
     
 end
@@ -25,5 +28,10 @@ function love.update(dt)
 end
 
 function love.draw()
+    love.graphics.setColor(1,0,0)
     love.graphics.rectangle("fill", bird.x, bird.y, bird.width, bird.height)
+
+    love.graphics.setColor(1,0,1)
+    love.graphics.rectangle("fill", 10, 10, pipe.width, pipe.height)
+
 end
