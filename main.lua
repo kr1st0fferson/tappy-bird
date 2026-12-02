@@ -14,6 +14,8 @@ function love.load()
     pipe = {}
     pipe.width = 54
     pipe.height = win_height
+    pipe.size = pipe.width + pipe.height
+    pipe.x = win_width - pipe.size
 
     space_height = 200
     space_y = love.math.random(0, win_height - space_height)
@@ -29,7 +31,17 @@ local function clamp(y, min, max)
     end
 end
 
+local function movepipe()
+    local movespeed = 0
+    movespeed = movespeed + 10
+    pipe.x = pipe.x - movespeed
+
+    return pipe.x
+end
+
 function love.update(dt)
+    movepipe()
+
     fallspeed = fallspeed + 600 * dt
     bird.y = bird.y + fallspeed * dt
     bird.y = clamp(bird.y, 0, win_height-bird.height)
@@ -37,6 +49,7 @@ function love.update(dt)
     if love.keyboard.isDown("space") then
         fallspeed = -260
     end
+
 end
 
 function love.draw()
