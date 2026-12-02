@@ -11,14 +11,14 @@ function love.load()
     
     fallspeed = 0
 
-    pipe1 = {}
-    pipe1.width = 54
-    pipe1.height = win_height
-    pipe1.x = win_width
+    pipe = {}
+    pipe.width = 54
+    pipe.height = win_height
+    pipe.x = win_width
 
-    space_y = 100
-    space_height = love.math.random(0, win_height- space_y)
-
+    space_height = 100
+    space_y = love.math.random(0, win_height-space_height)
+    
 end
 
 local function clamp(value, min, max)
@@ -37,11 +37,10 @@ function love.update(dt)
 
     movespeed = 0
     movespeed = movespeed + 10100 * dt
-    pipe1.x = pipe1.x - movespeed * dt
+    pipe.x = pipe.x - movespeed * dt
 
-    if pipe1.x + pipe1.width < 0 then 
-        pipe1.x = win_width - pipe1.width
-        space_height = love.math.random(0, win_height- space_y)
+    if pipe.x + pipe.width < 0 then 
+        pipe.x = win_width - pipe.width
     end
     
     fallspeed = fallspeed + 600 * dt
@@ -59,11 +58,11 @@ function love.draw()
     love.graphics.setColor(1,0,0)
     love.graphics.rectangle("fill", bird.x, bird.y, bird.width, bird.height)
 
-    -- top pipe
+    -- top pipe1
     love.graphics.setColor(1,0,1)
-    love.graphics.rectangle("fill", pipe1.x, 0, pipe1.width, space_height)
+    love.graphics.rectangle("fill", pipe.x, 0, pipe.width, space_y)
 
-    --bottom pipe
-    love.graphics.rectangle("fill", pipe1.x, space_y+space_height, pipe1.width, win_height - space_height - space_y)
+    --bottom pipe1
+    love.graphics.rectangle("fill", pipe.x, space_y+space_height, pipe.width, win_height - space_y - space_height)
 
 end
