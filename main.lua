@@ -1,5 +1,5 @@
 function love.load()
-    win_width = 800
+    win_width = 500
     win_height = 600
 
     bird = {}
@@ -31,7 +31,6 @@ local function clamp(value, min, max)
     end
 end
 
-
 function love.update(dt)
     local movespeed
 
@@ -39,9 +38,6 @@ function love.update(dt)
     movespeed = movespeed + 10100 * dt
     pipe.x = pipe.x - movespeed * dt
 
-    if pipe.x + pipe.width < 0 then 
-        pipe.x = win_width - pipe.width
-    end
     
     fallspeed = fallspeed + 600 * dt
     bird.y = bird.y + fallspeed * dt
@@ -62,7 +58,12 @@ function love.draw()
     love.graphics.setColor(1,0,1)
     love.graphics.rectangle("fill", pipe.x, 0, pipe.width, space_y)
 
-    --bottom pipe1
+    --bottom pipe2
     love.graphics.rectangle("fill", pipe.x, space_y+space_height, pipe.width, win_height - space_y - space_height)
+
+    love.graphics.rectangle("fill", pipe.x+200, 0, pipe.width, space_y)
+
+    --bottom pipe2
+    love.graphics.rectangle("fill", pipe.x+200, space_y+space_height, pipe.width, win_height - space_y - space_height)
 
 end
