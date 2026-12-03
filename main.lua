@@ -15,7 +15,8 @@ function love.load()
     pipe.width = 54
 
     x = win_width
-    x2 = win_width - 190
+    x2 = win_width + 200
+    x3 = win_width + 400
 
     space_height = 100
     
@@ -32,8 +33,21 @@ local function clamp(value, min, max)
 end
 
 function love.update(dt)
-    x = x - 100 * dt
-    x2 = x2 - 100 * dt
+    x = x - 110 * dt
+    x2 = x2 - 110 * dt
+    x3 = x3 - 110 * dt
+
+    if x + pipe.width < 0 then
+        x = win_width
+    end
+
+    if x2 + pipe.width < 0 then
+        x2 = win_width
+    end
+
+    if x3 + pipe.width < 0 then
+        x3 = win_width
+    end
 
     fallspeed = fallspeed + 600 * dt
     bird.y = bird.y + fallspeed * dt
@@ -58,6 +72,6 @@ function love.draw()
 
     pipe1 = makepipe(x, 100)
     pipe2 = makepipe(x2, 10)
-    
+    pipe3 = makepipe(x3, 40)
 
 end
