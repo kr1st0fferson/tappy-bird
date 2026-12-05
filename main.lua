@@ -70,8 +70,10 @@ function love.draw()
         love.graphics.rectangle("fill", value, space_y+space_height, pipe.width, win_height - space_y - space_height)
     end
 
-    pipe1 = makepipe(x, 100)
-    pipe2 = makepipe(x2, 10)
-    pipe3 = makepipe(x3, 40)
+    pipe1 = makepipe(x, 300)
+    pipe2 = makepipe(x2, 50)
+    pipe3 = makepipe(x3, 100)
 
+    love.graphics.setColor(1,0,0)
+    love.graphics.print("i hate coding")
 end
