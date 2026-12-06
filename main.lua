@@ -69,10 +69,11 @@ function love.update(dt)
         if bird.x < (pipeX + pipe.width)
         and (bird.x + bird.width) > pipeX
         and
-         ( 
+        (
             bird.y < pipeSpaceY 
             or (bird.y + bird.height) > (pipeSpaceY + space_height)
-        ) then
+        )
+        then
             love.load()
         end
     end
