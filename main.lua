@@ -20,15 +20,15 @@ function love.load()
 
     space_height = 100
 
-    function newSpaceY()
-       local spaceY = love.math.random(0, win_height-space_height)
-       return spaceY
+    function newSpaceY()        -- in the love.load because we only need it to run once
+        local min = 90
+        local spaceY = love.math.random(min, win_height-space_height-min)
+        return spaceY
     end
-    
+
     pipe1SpaceY = newSpaceY()
     pipe2SpaceY = newSpaceY()
     pipe3SpaceY = newSpaceY()
-    
 end
 
 local function clamp(value, min, max)
@@ -46,8 +46,8 @@ function love.update(dt)
         x = x - 110 * dt
 
         if x + pipe.width < 0 then
-            x = win_width
-            pipeSpaceY = newSpaceY()
+            x = win_width               -- resets the x position so that it loops
+            pipeSpaceY = newSpaceY()    -- makes a new SpaceY value 
         end 
 
         return x, pipeSpaceY
@@ -68,10 +68,8 @@ function love.update(dt)
 end
 
 function love.draw()
-    -- bird
     love.graphics.setColor(1,0,0)
     love.graphics.rectangle("fill", bird.x, bird.y, bird.width, bird.height)
-
 
     local function makepipe(x, spaceY)
         love.graphics.setColor(1,0,1)
