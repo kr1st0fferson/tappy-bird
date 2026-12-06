@@ -13,10 +13,7 @@ function love.load()
 
     pipe = {}
     pipe.width = 54
-
-    x = win_width
-    x2 = win_width + 200
-    x3 = win_width + 400
+    pipe.x = win_width
 
     space_height = 100
     space_y = love.math.random(0, win_height-space_height)
@@ -34,20 +31,10 @@ local function clamp(value, min, max)
 end
 
 function love.update(dt)
-    x = x - 110 * dt
-    x2 = x2 - 110 * dt
-    x3 = x3 - 110 * dt
+    pipe.x = pipe.x - 110 * dt
 
-    if x + pipe.width < 0 then
-        x = win_width
-    end
-
-    if x2 + pipe.width < 0 then
-        x2 = win_width
-    end
-
-    if x3 + pipe.width < 0 then
-        x3 = win_width
+    if pipe.x + pipe.width < 0 then
+        pipe.x = win_width
     end
 
     fallspeed = fallspeed + 600 * dt
@@ -66,15 +53,13 @@ function love.draw()
     love.graphics.rectangle("fill", bird.x, bird.y, bird.width, bird.height)
 
 
-    local function makepipe(value)
+    local function makepipe()
         love.graphics.setColor(1,0,1)
-        love.graphics.rectangle("fill", value, 0, pipe.width, space_y)
-        love.graphics.rectangle("fill", value, space_y+space_height, pipe.width, win_height - space_y - space_height)
+        love.graphics.rectangle("fill", pipe.x, 0, pipe.width, space_y)
+        love.graphics.rectangle("fill", pipe.x, space_y+space_height, pipe.width, win_height - space_y - space_height)
     end
 
-    pipe1 = makepipe(x)
-    pipe2 = makepipe(x2)
-    pipe3 = makepipe(x3)
+    pipe1 = makepipe()
 
     love.graphics.setColor(1,0,0)
     love.graphics.print("i hate coding")
