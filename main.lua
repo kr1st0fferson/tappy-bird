@@ -19,6 +19,7 @@ function love.load()
     x3 = win_width + 400
 
     space_height = 100
+    space_y = love.math.random(0, win_height-space_height)
     
 end
 
@@ -64,15 +65,16 @@ function love.draw()
     love.graphics.setColor(1,0,0)
     love.graphics.rectangle("fill", bird.x, bird.y, bird.width, bird.height)
 
-    local function makepipe(value, space_y)
+
+    local function makepipe(value)
         love.graphics.setColor(1,0,1)
         love.graphics.rectangle("fill", value, 0, pipe.width, space_y)
         love.graphics.rectangle("fill", value, space_y+space_height, pipe.width, win_height - space_y - space_height)
     end
 
-    pipe1 = makepipe(x, 300)
-    pipe2 = makepipe(x2, 50)
-    pipe3 = makepipe(x3, 100)
+    pipe1 = makepipe(x)
+    pipe2 = makepipe(x2)
+    pipe3 = makepipe(x3)
 
     love.graphics.setColor(1,0,0)
     love.graphics.print("i hate coding")
