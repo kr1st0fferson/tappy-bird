@@ -65,6 +65,23 @@ function love.update(dt)
         fallspeed = -200
     end
 
+    function collision(pipeX, pipeSpaceY)
+        if bird.x < (pipeX + pipe.width)
+        and (bird.x + bird.width) > pipeX
+        and
+         ( 
+            bird.y < pipeSpaceY 
+            or (bird.y + bird.height) > (pipeSpaceY + space_height)
+        ) then
+            love.load()
+        end
+    end
+
+    collision(pipe1X, pipe1SpaceY)
+    collision(pipe2X, pipe2SpaceY)
+    collision(pipe3X, pipe3SpaceY)
+
+
 end
 
 function love.draw()
