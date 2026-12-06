@@ -1,4 +1,8 @@
 function love.load()
+    anim8 = require 'libraries/anim8'
+
+    love.graphics.setDefaultFilter("nearest")
+
     win_width = 600
     win_height = 600
 
@@ -8,6 +12,10 @@ function love.load()
     bird.size = bird.width + bird.height
     bird.x = win_width/2 - bird.size
     bird.y = 200
+
+    bird.spriteSheet = love.graphics.newImage('assets/Bird1-2.png')
+    local g = anim8.newGrid(16, 16, bird.spriteSheet: getWidth(), bird.spriteSheet: getHeight())
+    animation = anim8.newAnimation(g('1-4', 1), 0.1)
 
     fallspeed = 0
 
@@ -34,6 +42,8 @@ function love.load()
 
     score = 0
     count = 1
+
+    font = love.graphics.newFont(30)
 end
 
 local function clamp(value, min, max)
@@ -69,6 +79,8 @@ function love.update(dt)
     if love.keyboard.isDown("space") then
         fallspeed = -200
     end
+
+    animation: update(dt)
 
     function collision(pipeX, pipeSpaceY)
         if bird.x < (pipeX + pipe.width)
@@ -113,8 +125,7 @@ function love.update(dt)
 end
 
 function love.draw()
-    love.graphics.setColor(1,0,0)
-    love.graphics.rectangle("fill", bird.x, bird.y, bird.width, bird.height)
+    animation: draw(bird.spriteSheet, bird.x, bird.y, nil, 2)
 
     local function makepipe(x, spaceY)
         love.graphics.setColor(1,0,1)
@@ -126,14 +137,14 @@ function love.draw()
     pipe2 = makepipe(pipe2X, pipe2SpaceY)
     pipe3 = makepipe(pipe3X, pipe3SpaceY)
 
-
     love.graphics.setColor(1,1,0)
-    
+
     function write(text, y, align)
+        love.graphics.setFont(font)
         love.graphics.setColor(1,1,0)
         love.graphics.printf(text, 0, y, win_height, align)
     end
-    
+
     write("score: " .. score, 0, "center")
-    
+
 end
