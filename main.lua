@@ -29,6 +29,8 @@ function love.load()
     pipe1SpaceY = newSpaceY()
     pipe2SpaceY = newSpaceY()
     pipe3SpaceY = newSpaceY()
+
+    score = 0
 end
 
 local function clamp(value, min, max)
@@ -82,6 +84,27 @@ function love.update(dt)
     collision(pipe2X, pipe2SpaceY)
     collision(pipe3X, pipe3SpaceY)
 
+    function scoreSystem()
+        local count = 0
+
+        if bird.x > pipe1X + pipe.width and count == 0 then
+            score = score + 1
+            count = count + 1
+        end
+
+        if bird.x > pipe2X + pipe.width and count == 1 then
+            score = score + 1
+            count = count + 1
+        end
+
+        if bird.x > pipe3X + pipe.width and count == 2 then
+            score = score + 1
+            count = 0
+        end
+        return score
+    end
+
+    scoreSystem()
 
 end
 
@@ -101,5 +124,5 @@ function love.draw()
 
 
     love.graphics.setColor(1,0,0)
-    love.graphics.print("i hate coding")
+    love.graphics.print(score)
 end
