@@ -1,5 +1,2 @@
-<div align="center"> 
-## FLAPPY BIRD
-in Lua we LÖVE :) 
-</div>
-
+<div align="center"> # TAPPY BIRD </div>
+ 
