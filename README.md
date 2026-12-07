@@ -28,6 +28,14 @@ Didnt have the time to implement more complex game stuff.
 3. Click the lock to make changes.
 4. Allow the application to open anyway. 
 
+## How I Built it:
+Using lua and love2d. 
+I had to learn a lot of things, like how to make a proper working score system. 
+I learned how to make a bird flap. 
+Also discovered that instead of making new pipes over and over again, you can make 2-3 pipes and just have it loop by resetting it's x position back to the start of the screen. damn. 
+
+This was a very fun coding project, and im reallyyyyy proud of this one, even tho it looks ugly lol.
+
 ## How the Game Looks Like: 
 <img src="assets/gameplay.png">
 
