@@ -13,7 +13,7 @@ function love.load()
     bird.x = win_width/2 - bird.size
     bird.y = 200
 
-    bird.spriteSheet = love.graphics.newImage('assets/Bird1-2.png')
+    bird.spriteSheet = love.graphics.newImage('assets/bird.png')
     local g = anim8.newGrid(16, 16, bird.spriteSheet: getWidth(), bird.spriteSheet: getHeight())
     animation = anim8.newAnimation(g('1-4', 1), 0.1)
 
