@@ -17,7 +17,18 @@ Im so proud of myself!
 Very simple honestly. 
 Didnt have the time to implement more complex game stuff. 
 
-## How the Game Like: 
+## How to Play My Game:
+1. Download and extract the zip file from 
+2. Double click the application to run the game.
+
+<b>If your MacOS doesnt open the application:</b>
+
+1. Go to system preferences.
+2. Go to security and privacy.
+3. Click the lock to make changes.
+4. Allow the application to open anyway. 
+
+## How the Game Looks Like: 
 <img src="assets/gameplay.png">
 
 
