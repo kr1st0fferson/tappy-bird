@@ -1,2 +1,2 @@
-<div align="center"> # TAPPY BIRD </div>
+<h1 align="center"> FLAPPY BIRD
  
